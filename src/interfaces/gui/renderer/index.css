@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+/* Native Mac-like Design System */
+@theme {
+  /* Light mode - inspired by macOS Sonoma */
+  --color-background: oklch(98.5% 0.002 250);
+  --color-foreground: oklch(15% 0.01 250);
+  --color-card: oklch(100% 0 0);
+  --color-card-foreground: oklch(15% 0.01 250);
+  --color-popover: oklch(100% 0 0);
+  --color-popover-foreground: oklch(15% 0.01 250);
+  --color-primary: oklch(55% 0.24 255);
+  --color-primary-foreground: oklch(100% 0 0);
+  --color-secondary: oklch(96% 0.005 250);
+  --color-secondary-foreground: oklch(30% 0.02 250);
+  --color-muted: oklch(96% 0.003 250);
+  --color-muted-foreground: oklch(50% 0.01 250);
+  --color-accent: oklch(96% 0.01 255);
+  --color-accent-foreground: oklch(25% 0.02 250);
+  --color-destructive: oklch(55% 0.22 25);
+  --color-destructive-foreground: oklch(100% 0 0);
+  --color-border: oklch(92% 0.005 250);
+  --color-input: oklch(92% 0.005 250);
+  --color-ring: oklch(55% 0.24 255);
+  
+  /* Sidebar colors */
+  --color-sidebar: oklch(97% 0.003 250);
+  --color-sidebar-foreground: oklch(25% 0.01 250);
+  --color-sidebar-hover: oklch(94% 0.005 250);
+  --color-sidebar-active: oklch(90% 0.02 255);
+  
+  /* Border radius - more subtle like macOS */
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-xs: 4px;
+}
+
+.dark {
+  --color-background: oklch(14% 0.01 250);
+  --color-foreground: oklch(95% 0.005 250);
+  --color-card: oklch(18% 0.01 250);
+  --color-card-foreground: oklch(95% 0.005 250);
+  --color-popover: oklch(18% 0.01 250);
+  --color-popover-foreground: oklch(95% 0.005 250);
+  --color-primary: oklch(65% 0.2 255);
+  --color-primary-foreground: oklch(10% 0.01 250);
+  --color-secondary: oklch(22% 0.01 250);
+  --color-secondary-foreground: oklch(90% 0.005 250);
+  --color-muted: oklch(22% 0.008 250);
+  --color-muted-foreground: oklch(60% 0.01 250);
+  --color-accent: oklch(25% 0.015 255);
+  --color-accent-foreground: oklch(90% 0.005 250);
+  --color-destructive: oklch(50% 0.2 25);
+  --color-destructive-foreground: oklch(95% 0.005 250);
+  --color-border: oklch(25% 0.008 250);
+  --color-input: oklch(25% 0.008 250);
+  --color-ring: oklch(65% 0.2 255);
+  
+  --color-sidebar: oklch(16% 0.008 250);
+  --color-sidebar-foreground: oklch(90% 0.005 250);
+  --color-sidebar-hover: oklch(22% 0.01 250);
+  --color-sidebar-active: oklch(28% 0.02 255);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+/* Use system font stack for native Mac feel */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 
+    'Helvetica Neue', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* Monospace for code */
+code, pre, .font-mono {
+  font-family: 'SF Mono', 'Monaco', 'Menlo', 'Consolas', monospace;
+  font-size: 12px;
+}
+
+/* Native macOS scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(70% 0 0 / 0.3);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(60% 0 0 / 0.5);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Hide scrollbar until hover */
+.scrollbar-hidden::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.scrollbar-hidden:hover::-webkit-scrollbar-thumb {
+  background: oklch(70% 0 0 / 0.3);
+}
+
+/* Traffic light spacing for frameless window */
+.traffic-light-padding {
+  padding-left: 78px;
+}
+
+/* Native window drag region */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Subtle animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-in {
+  animation-duration: 150ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+}
+
+.fade-in-0 { animation-name: fade-in; }
+.slide-up { animation-name: slide-up; }
+.scale-in { animation-name: scale-in; }
+.animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }
+
+/* Glass effect for overlays */
+.glass {
+  background: oklch(100% 0 0 / 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+.dark .glass {
+  background: oklch(18% 0.01 250 / 0.8);
+}
+
+/* Vibrancy effect like macOS sidebar */
+.vibrancy {
+  background: oklch(from var(--color-sidebar) l c h / 0.85);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+}
+
+/* Focus styles - macOS style ring */
+*:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px oklch(from var(--color-ring) l c h / 0.4);
+}
+
+/* Selection highlight */
+::selection {
+  background: oklch(from var(--color-primary) l c h / 0.2);
+}
+
+/* Prevent text selection on interactive elements */
+button, [role="button"], .select-none {
+  user-select: none;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Subtle shadow for elevated elements */
+.shadow-elevation-1 {
+  box-shadow: 
+    0 1px 2px oklch(0% 0 0 / 0.04),
+    0 1px 3px oklch(0% 0 0 / 0.06);
+}
+
+.shadow-elevation-2 {
+  box-shadow: 
+    0 2px 4px oklch(0% 0 0 / 0.04),
+    0 4px 8px oklch(0% 0 0 / 0.06);
+}
+
+.shadow-elevation-3 {
+  box-shadow: 
+    0 4px 8px oklch(0% 0 0 / 0.06),
+    0 8px 24px oklch(0% 0 0 / 0.1);
+}
+
+.dark .shadow-elevation-1,
+.dark .shadow-elevation-2,
+.dark .shadow-elevation-3 {
+  box-shadow: 
+    0 1px 2px oklch(0% 0 0 / 0.3),
+    0 0 0 1px oklch(100% 0 0 / 0.05);
+}
+
+/* Hover lift effect - subtle */
+.hover-lift {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-1px);
+}
+
+/* Active press effect */
+.active-press:active {
+  transform: scale(0.98);
+}
+
+/* Smooth color transitions */
+.transition-colors-fast {
+  transition: color 0.1s ease, background-color 0.1s ease, border-color 0.1s ease;
+}
+
+/* Source list item (sidebar) - macOS style */
+.source-list-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-sidebar-foreground);
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.source-list-item:hover {
+  background-color: var(--color-sidebar-hover);
+}
+
+.source-list-item.active {
+  background-color: var(--color-sidebar-active);
+  font-weight: 500;
+}
+
+/* Section header - macOS style */
+.section-header {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-muted-foreground);
+  padding: 8px 12px 4px;
+}
+
+/* Toolbar - macOS style */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+/* Segmented control - macOS style */
+.segmented-control {
+  display: inline-flex;
+  background: var(--color-muted);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.segmented-control-item {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 4px;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.segmented-control-item:hover {
+  color: var(--color-foreground);
+}
+
+.segmented-control-item.active {
+  background: var(--color-card);
+  color: var(--color-foreground);
+  box-shadow: 0 1px 2px oklch(0% 0 0 / 0.08);
+}
+
+/* Table view cell - like Finder list view */
+.table-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.table-row:hover {
+  background-color: var(--color-muted);
+}
+
+.table-row.selected {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* Badge - smaller, more subtle */
+.badge-sm {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 500;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
